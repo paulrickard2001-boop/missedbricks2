@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<!-- saved from url=(0059)file:///C:/Users/paul.rickard/Downloads/housing-site_3.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MISSED BRICKS — Housing. Unfiltered.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link href="./MISSED BRICKS — Housing. Unfiltered._files/css2" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --paper: #f5f0e8;
+    --red: #c8002a;
+    --yellow: #f5c800;
+    --muted: #5a5349;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.6;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ── MASTHEAD ── */
+  .masthead {
+    border-bottom: 4px solid var(--ink);
+    padding: 0 2rem;
+    position: sticky;
+    top: 0;
+    background: var(--paper);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    gap: 1rem;
+  }
+  .masthead-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .masthead-logo span { color: var(--red); }
+  .masthead-right {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  /* ── SEARCH ── */
+  .search-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .search-input {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    padding: 0.35rem 2.2rem 0.35rem 0.7rem;
+    width: 220px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .search-input:focus { border-color: var(--red); }
+  .search-input::placeholder { color: var(--muted); }
+  .search-clear {
+    position: absolute;
+    right: 0.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1;
+    display: none;
+  }
+  .search-clear.visible { display: block; }
+
+  /* search overlay */
+  .search-overlay {
+    display: none;
+    position: fixed;
+    inset: 56px 0 0 0;
+    background: var(--paper);
+    z-index: 190;
+    padding: 2rem;
+    overflow-y: auto;
+    border-top: 4px solid var(--ink);
+    animation: fadeIn 0.2s ease;
+  }
+  .search-overlay.active { display: block; }
+  .search-overlay-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+  .search-results-list { list-style: none; }
+  .search-result-item {
+    border-bottom: 2px solid var(--ink);
+    padding: 1.2rem 0;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    transition: background 0.1s;
+  }
+  .search-result-item:hover { background: var(--ink); color: var(--paper); padding-left: 0.8rem; }
+  .search-result-item:hover .sr-cat { background: var(--red); color: #fff; }
+  .search-result-item:hover .sr-meta { color: #aaa; }
+  .sr-cat {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: var(--yellow);
+    color: var(--ink);
+    padding: 0.15rem 0.4rem;
+    flex-shrink: 0;
+    margin-top: 0.25rem;
+    transition: background 0.1s, color 0.1s;
+  }
+  .sr-title {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 1.1rem;
+    line-height: 1.25;
+    flex: 1;
+  }
+  .sr-meta {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--muted);
+    flex-shrink: 0;
+    margin-top: 0.3rem;
+    transition: color 0.1s;
+  }
+  .search-empty {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--muted);
+    padding: 2rem 0;
+    letter-spacing: 0.08em;
+  }
+
+  /* ── NAV BUTTONS ── */
+  .nav-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    padding: 0.45rem 0.9rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s;
+    flex-shrink: 0;
+  }
+  .nav-btn:hover { background: var(--red); }
+  .nav-btn.outline {
+    background: none;
+    border: 2px solid var(--ink);
+    color: var(--ink);
+  }
+  .nav-btn.outline:hover { background: var(--ink); color: var(--paper); }
+
+  /* ── TICKER ── */
+  .ticker {
+    background: var(--ink);
+    color: var(--yellow);
+    overflow: hidden;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    border-bottom: 4px solid var(--ink);
+  }
+  .ticker-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: var(--red);
+    color: #fff;
+    padding: 0 1rem;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .ticker-track {
+    display: flex;
+    animation: ticker-scroll 28s linear infinite;
+    white-space: nowrap;
+  }
+  .ticker-track span {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    padding: 0 3rem;
+  }
+  .ticker-track span::after { content: ' ◆ '; color: var(--red); padding-left: 3rem; }
+  @keyframes ticker-scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ── HERO ── */
+  .hero {
+    border-bottom: 4px solid var(--ink);
+    padding: 3rem 2rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    overflow: hidden;
+  }
+  .hero-left {
+    border-right: 3px solid var(--ink);
+    padding-right: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .hero-kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    background: var(--red);
+    color: #fff;
+    display: inline-block;
+    padding: 0.25rem 0.6rem;
+    margin-bottom: 1.2rem;
+  }
+  .hero-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    margin-bottom: 1.5rem;
+  }
+  .hero-headline em { color: var(--red); font-style: normal; }
+  .hero-byline {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    border-top: 1px solid var(--ink);
+    padding-top: 0.8rem;
+    display: flex;
+    gap: 1.5rem;
+  }
+  .hero-right {
+    padding-left: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .hero-excerpt {
+    font-size: 1.2rem;
+    font-style: italic;
+    line-height: 1.55;
+  }
+  .hero-excerpt strong { font-style: normal; background: var(--yellow); padding: 0 2px; }
+  .hero-read-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    padding: 0.8rem 1.5rem;
+    cursor: pointer;
+    align-self: flex-start;
+    transition: background 0.15s;
+  }
+  .hero-read-btn:hover { background: var(--red); }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--paper);
+    background: var(--ink);
+    display: inline-block;
+    padding: 0.3rem 0.7rem;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ── ARTICLE GRID ── */
+  .articles-section { padding: 3rem 2rem; border-bottom: 4px solid var(--ink); }
+  .articles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 2px solid var(--ink);
+    border-left: 2px solid var(--ink);
+  }
+  .article-card {
+    border-right: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: background 0.15s;
+    position: relative;
+    overflow: hidden;
+  }
+  .article-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 4px;
+    background: var(--red);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.2s ease;
+  }
+  .article-card:hover { background: var(--ink); color: var(--paper); }
+  .article-card:hover::after { transform: scaleX(1); }
+  .article-card:hover .card-category { background: var(--red); color: #fff; }
+  .article-card:hover .card-meta { color: #aaa; }
+  .article-card:hover .card-headline { color: var(--paper); }
+  .article-card:hover .card-excerpt { color: #bbb; }
+  .card-category {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    background: var(--yellow);
+    color: var(--ink);
+    display: inline-block;
+    padding: 0.2rem 0.5rem;
+    margin-bottom: 0.9rem;
+    transition: background 0.15s, color 0.15s;
+  }
+  .card-headline {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 1.25rem;
+    line-height: 1.25;
+    margin-bottom: 0.7rem;
+    transition: color 0.15s;
+  }
+  .card-excerpt {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+  .card-meta {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    transition: color 0.15s;
+  }
+  .article-card.wide { grid-column: span 2; }
+  .article-card.wide .card-headline { font-size: 1.75rem; }
+
+  /* ── MANIFESTO ── */
+  .manifesto {
+    background: var(--red);
+    color: #fff;
+    padding: 3rem 2rem;
+    border-bottom: 4px solid var(--ink);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  .manifesto-word {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 10vw, 9rem);
+    line-height: 1;
+    color: rgba(255,255,255,0.15);
+    white-space: nowrap;
+    letter-spacing: 0.04em;
+  }
+  .manifesto-text {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    font-style: italic;
+    max-width: 640px;
+    opacity: 0.95;
+  }
+  .manifesto-text strong { font-style: normal; background: rgba(255,255,255,0.2); padding: 0 3px; }
+
+  /* ── FOOTER ── */
+  .footer {
+    padding: 2.5rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 4px solid var(--ink);
+  }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem; letter-spacing: 0.06em; }
+  .footer-logo span { color: var(--red); }
+  .footer-note {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-align: right;
+    line-height: 1.8;
+  }
+
+  /* ══════════════════════════════════
+     ARTICLE PAGE
+  ══════════════════════════════════ */
+  .article-page { display: none; }
+  .article-page.active { display: block; }
+  .home-page.hidden { display: none; }
+
+  .article-masthead {
+    border-bottom: 4px solid var(--ink);
+    padding: 0 2rem;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    background: var(--paper);
+    z-index: 200;
+    gap: 1rem;
+  }
+  .back-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    background: none;
+    border: 2px solid var(--ink);
+    padding: 0.4rem 0.9rem;
+    cursor: pointer;
+    color: var(--ink);
+    transition: background 0.15s, color 0.15s;
+    flex-shrink: 0;
+  }
+  .back-btn:hover { background: var(--ink); color: var(--paper); }
+
+  .article-header {
+    padding: 3rem 2rem 2rem;
+    border-bottom: 4px solid var(--ink);
+    max-width: 860px;
+  }
+  .article-kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: var(--red);
+    color: #fff;
+    display: inline-block;
+    padding: 0.25rem 0.6rem;
+    margin-bottom: 1.5rem;
+  }
+  .article-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    margin-bottom: 1.5rem;
+  }
+  .article-title em { color: var(--red); font-style: normal; }
+  .article-meta-bar {
+    display: flex;
+    gap: 2rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    border-top: 1px solid var(--ink);
+    padding-top: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .article-body {
+    padding: 3rem 2rem;
+    max-width: 720px;
+  }
+  .article-body p { margin-bottom: 1.4rem; font-size: 1.1rem; line-height: 1.75; }
+  .article-body p:first-child::first-letter {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4.5rem;
+    line-height: 0.75;
+    float: left;
+    margin-right: 0.1em;
+    margin-top: 0.1em;
+    color: var(--red);
+  }
+  .article-body h2 {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 1.6rem;
+    margin: 2.5rem 0 1rem;
+    line-height: 1.2;
+  }
+  .article-body blockquote {
+    border-left: 6px solid var(--red);
+    padding: 0.5rem 0 0.5rem 1.5rem;
+    margin: 2rem 0;
+    font-style: italic;
+    font-size: 1.25rem;
+    line-height: 1.5;
+  }
+  .article-body .highlight { background: var(--yellow); padding: 0 2px; }
+
+  /* ── ARTICLE ACTIONS BAR (like / share) ── */
+  .article-actions {
+    padding: 1.2rem 2rem;
+    border-top: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    max-width: 720px;
+  }
+  .action-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    background: none;
+    border: 2px solid var(--ink);
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .action-btn:hover { background: var(--ink); color: var(--paper); }
+  .action-btn.liked { background: var(--red); color: #fff; border-color: var(--red); }
+  .action-btn.liked:hover { background: var(--red); opacity: 0.85; }
+  .like-count { font-weight: 500; }
+  .share-popup {
+    position: relative;
+  }
+  .share-menu {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 0;
+    background: var(--ink);
+    color: var(--paper);
+    border: 2px solid var(--ink);
+    min-width: 200px;
+    z-index: 50;
+  }
+  .share-menu.open { display: block; }
+  .share-menu-item {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.7rem 1rem;
+    cursor: pointer;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    transition: background 0.1s;
+  }
+  .share-menu-item:last-child { border-bottom: none; }
+  .share-menu-item:hover { background: var(--red); }
+  .share-copied {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--red);
+    letter-spacing: 0.1em;
+    display: none;
+  }
+  .share-copied.show { display: inline; }
+
+  /* ── ARTICLE FOOTER (pseudonym) ── */
+  .article-footer {
+    padding: 2rem;
+    border-top: 4px solid var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .pseudonym-badge {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 0.1em;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0.3rem 0.8rem;
+  }
+  .pseudonym-note {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    line-height: 1.7;
+  }
+
+  /* ── COMMENTS ── */
+  .comments-section {
+    padding: 2.5rem 2rem;
+    max-width: 720px;
+    border-top: 4px solid var(--ink);
+  }
+  .comments-section .section-label { margin-bottom: 2rem; }
+  .comment-form { margin-bottom: 2.5rem; }
+  .comment-form textarea {
+    width: 100%;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    padding: 0.8rem 1rem;
+    resize: vertical;
+    min-height: 100px;
+    outline: none;
+    display: block;
+    margin-bottom: 0.8rem;
+    transition: border-color 0.15s;
+  }
+  .comment-form textarea:focus { border-color: var(--red); }
+  .comment-form textarea::placeholder { color: var(--muted); font-style: italic; }
+  .comment-form-row {
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+  }
+  .comment-form input[type="text"] {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    padding: 0.45rem 0.7rem;
+    outline: none;
+    flex: 1;
+    transition: border-color 0.15s;
+  }
+  .comment-form input[type="text"]:focus { border-color: var(--red); }
+  .comment-form input[type="text"]::placeholder { color: var(--muted); }
+  .comment-submit {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    padding: 0.5rem 1.2rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.15s;
+  }
+  .comment-submit:hover { background: var(--red); }
+  .comment-note {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    margin-top: 0.6rem;
+  }
+
+  .comments-list { list-style: none; }
+  .comment-item {
+    border-top: 1px solid var(--ink);
+    padding: 1.2rem 0;
+    animation: fadeIn 0.3s ease;
+  }
+  .comment-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+  }
+  .comment-author {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink);
+  }
+  .comment-date {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+  .comment-text {
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+  .no-comments {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    padding: 1rem 0;
+    border-top: 1px solid var(--ink);
+  }
+
+  /* ══════════════════════════════════
+     SUBMIT PAGE
+  ══════════════════════════════════ */
+  .submit-page { display: none; }
+  .submit-page.active { display: block; }
+
+  .submit-header {
+    padding: 3rem 2rem 2rem;
+    border-bottom: 4px solid var(--ink);
+    max-width: 860px;
+  }
+  .submit-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    margin-bottom: 1.5rem;
+  }
+  .submit-title em { color: var(--red); font-style: normal; }
+  .submit-intro {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    line-height: 1.8;
+    max-width: 600px;
+    border-top: 1px solid var(--ink);
+    padding-top: 1rem;
+  }
+
+  .submit-body {
+    padding: 3rem 2rem;
+    max-width: 720px;
+  }
+  .submit-field { margin-bottom: 1.8rem; }
+  .submit-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--ink);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+  .submit-label span { color: var(--red); }
+  .submit-body input[type="text"],
+  .submit-body select,
+  .submit-body textarea {
+    width: 100%;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1rem;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    padding: 0.7rem 0.9rem;
+    outline: none;
+    display: block;
+    transition: border-color 0.15s;
+    appearance: none;
+  }
+  .submit-body input[type="text"]:focus,
+  .submit-body select:focus,
+  .submit-body textarea:focus { border-color: var(--red); }
+  .submit-body input[type="text"]::placeholder,
+  .submit-body textarea::placeholder { color: var(--muted); font-style: italic; }
+  .submit-body textarea { min-height: 320px; resize: vertical; line-height: 1.75; }
+  .submit-body select {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+  }
+  .submit-hint {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    margin-top: 0.4rem;
+    line-height: 1.6;
+  }
+  .submit-checkbox-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
+  .submit-checkbox-row input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+    accent-color: var(--red);
+    cursor: pointer;
+  }
+  .submit-checkbox-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.06em;
+    line-height: 1.7;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .submit-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    padding: 1rem 2rem;
+    cursor: pointer;
+    transition: background 0.15s;
+    margin-top: 0.5rem;
+  }
+  .submit-btn:hover { background: var(--red); }
+
+  .submit-success {
+    display: none;
+    padding: 3rem 2rem;
+    max-width: 600px;
+    animation: fadeIn 0.4s ease;
+  }
+  .submit-success.show { display: block; }
+  .submit-success-head {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    line-height: 0.9;
+    letter-spacing: 0.03em;
+    margin-bottom: 1.2rem;
+  }
+  .submit-success-head em { color: var(--red); font-style: normal; }
+  .submit-success-body {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    line-height: 1.9;
+    margin-bottom: 2rem;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .home-page, .article-page.active, .submit-page.active {
+    animation: fadeIn 0.3s ease forwards;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { border-right: none; border-bottom: 3px solid var(--ink); padding-right: 0; padding-bottom: 2rem; margin-bottom: 2rem; }
+    .hero-right { padding-left: 0; }
+    .articles-grid { grid-template-columns: 1fr; }
+    .article-card.wide { grid-column: span 1; }
+    .manifesto { grid-template-columns: 1fr; gap: 1rem; }
+    .manifesto-word { font-size: 4rem; }
+    .search-input { width: 150px; }
+    .masthead-right { gap: 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════ HOME PAGE ════════════════════════ -->
+<div class="home-page" id="homePage">
+  <header class="masthead">
+    <div class="masthead-logo" onclick="showHome()">MISSED<span>BRICKS</span></div>
+    <div class="masthead-right">
+      <div class="search-wrap">
+        <input class="search-input" id="searchInput" type="text" placeholder="Search articles…" oninput="handleSearch(this.value)">
+        <button class="search-clear" id="searchClear" onclick="clearSearch()" title="Clear">✕</button>
+      </div>
+      <button class="nav-btn" onclick="showSubmit()">Submit Article</button>
+    </div>
+  </header>
+
+  <!-- Search overlay -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-overlay-label" id="searchLabel">Searching…</div>
+    <ul class="search-results-list" id="searchResults"></ul>
+  </div>
+
+  <!-- Ticker -->
+  <div class="ticker">
+    <div class="ticker-label">Now</div>
+    <div class="ticker-track">
+      <span>Rent up 12% in a year while wages stand still</span>
+      <span>Section 21 still in use despite promises</span>
+      <span>Developers land-bank as families sleep in cars</span>
+      <span>Planning permission: granted. Affordable units: zero</span>
+      <span>Council housing stock at lowest since records began</span>
+      <span>Short-term lets: 84,000 homes removed from rental market</span>
+      <span>Rent up 12% in a year while wages stand still</span>
+      <span>Section 21 still in use despite promises</span>
+      <span>Developers land-bank as families sleep in cars</span>
+      <span>Planning permission: granted. Affordable units: zero</span>
+      <span>Council housing stock at lowest since records began</span>
+      <span>Short-term lets: 84,000 homes removed from rental market</span>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-left">
+      <div>
+        <div class="hero-kicker">Lead Story</div>
+        <h1 class="hero-headline">THE RENT<br>IS TOO<br><em>DAMN</em><br>HIGH.</h1>
+      </div>
+      <div class="hero-byline">
+        <span>BY CASSANDRA VANE</span>
+        <span>RENTERS' RIGHTS</span>
+        <span>2 JUNE 2026</span>
+      </div>
+    </div>
+    <div class="hero-right">
+      <p class="hero-excerpt">Every year the government announces a new strategy. Every year rents rise faster than wages. Every year a minister says the market will sort itself out. <strong>It will not sort itself out. It was never going to sort itself out.</strong> And the people paying the price are the same people they always are.</p>
+      <p class="hero-excerpt">We've been tracking the numbers so you don't have to. What we found should make you very, very angry.</p>
+      <button class="hero-read-btn" onclick="openArticle(&#39;featured&#39;)">Read the Full Piece →</button>
+    </div>
+  </section>
+
+  <!-- Article Grid -->
+  <section class="articles-section">
+    <div class="section-label">Latest</div>
+    <div class="articles-grid">
+      <div class="article-card wide" onclick="openArticle(&#39;landbank&#39;)">
+        <div class="card-category">Planning &amp; Policy</div>
+        <div class="card-headline">Permission Granted, Homes Withheld: The Land-banking Scandal Nobody Wants to Name</div>
+        <div class="card-excerpt">Developers hold planning permission on 1.1 million plots across England. The homes haven't been built. They may never be built. And it's perfectly legal.</div>
+        <div class="card-meta">MORTAR &amp; PESTLE — 28 MAY 2026</div>
+      </div>
+      <div class="article-card" onclick="openArticle(&#39;airbnb&#39;)">
+        <div class="card-category">Short Lets</div>
+        <div class="card-headline">Your Neighbourhood Was Sold to Tourists While You Weren't Looking</div>
+        <div class="card-excerpt">In some postcodes, one in six homes is now a short-term let. Locals call it hollowing out. Platforms call it opportunity.</div>
+        <div class="card-meta">GHOST STREET — 22 MAY 2026</div>
+      </div>
+      <div class="article-card" onclick="openArticle(&#39;s21&#39;)">
+        <div class="card-category">Renters' Rights</div>
+        <div class="card-headline">Section 21: A Promise Made, a Promise Broken, a Promise Made Again</div>
+        <div class="card-excerpt">Three governments have promised to abolish no-fault evictions. None have done it. We asked why. The answers were depressingly familiar.</div>
+        <div class="card-meta">CASSANDRA VANE — 15 MAY 2026</div>
+      </div>
+      <div class="article-card" onclick="openArticle(&#39;council&#39;)">
+        <div class="card-category">Social Housing</div>
+        <div class="card-headline">The Waiting List Is Not a Queue. It's a Holding Cell.</div>
+        <div class="card-excerpt">160,000 families on council housing lists in London alone. Average wait: nine years. Average new council homes built last year: 647.</div>
+        <div class="card-meta">VERA COMMON — 10 MAY 2026</div>
+      </div>
+      <div class="article-card" onclick="openArticle(&#39;firsttime&#39;)">
+        <div class="card-category">Affordability</div>
+        <div class="card-headline">First-time Buyer Schemes Are a Subsidy for Developers, Not for You</div>
+        <div class="card-excerpt">Help to Buy inflated the market. Shared ownership traps buyers. The next scheme will do the same thing. Here's how to read the small print.</div>
+        <div class="card-meta">REED SALTER — 5 MAY 2026</div>
+      </div>
+      <div class="article-card" onclick="openArticle(&#39;mould&#39;)">
+        <div class="card-category">Standards</div>
+        <div class="card-headline">Mould, Damp, Disrepair: The Hidden Tax on Renting Poor</div>
+        <div class="card-excerpt">A tenant's legal right to a home fit for human habitation exists. It is routinely ignored. Enforcement is nearly nonexistent.</div>
+        <div class="card-meta">MORTAR &amp; PESTLE — 1 MAY 2026</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Manifesto -->
+  <div class="manifesto">
+    <div class="manifesto-word">MISSED BRICKS</div>
+    <p class="manifesto-text">This publication has no advertising, no landlord backers, and no interest in being polite about a crisis that has been <strong>manufactured by policy choices</strong>, protected by lobby money, and ignored by the people with the power to fix it. Writers contribute under pseudonyms. Their identities are protected. Their arguments stand on their own.</p>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-logo">MISSED<span>BRICKS</span></div>
+    <div class="footer-note">Anonymous contributors. Verified facts.<br>No landlords were consulted in the making of this publication.</div>
+  </footer>
+</div><!-- /home-page -->
+
+
+<!-- ════════════════════════ ARTICLE PAGES ════════════════════════ -->
+
+<!-- FEATURED -->
+<div class="article-page" id="article-featured" data-id="featured">
+  <header class="article-masthead">
+    <button class="back-btn" onclick="showHome()">← All Articles</button>
+    <div style="display:flex;align-items:center;gap:0.8rem;">
+      <span style="font-family:&#39;IBM Plex Mono&#39;,monospace;font-size:0.7rem;letter-spacing:0.15em;color:var(--muted)">Missed Bricks</span>
+      <button class="nav-btn" onclick="showSubmit()">Submit Article</button>
+    </div>
+  </header>
+  <div class="article-header">
+    <div class="article-kicker">Renters' Rights</div>
+    <h1 class="article-title">THE RENT IS TOO DAMN <em>HIGH.</em></h1>
+    <div class="article-meta-bar">
+      <span>BY CASSANDRA VANE</span>
+      <span>2 JUNE 2026</span>
+      <span>12 MIN READ</span>
+    </div>
+  </div>
+  <div class="article-body">
+    <p>Every year the government announces a new housing strategy. Every year the language is the same — "ambitious targets," "meaningful reform," "levelling the playing field." Every year rents rise faster than wages, evictions continue, and the minister responsible for the mess gets reshuffled into a different mess.</p>
+    <p>This is not incompetence. Incompetence would be forgivable, even fixable. This is a system producing exactly the outcomes it was designed to produce, for the people it was designed to serve.</p>
+    <blockquote>"The average private renter in England now spends 40% of their take-home pay on housing. In London, that figure is closer to 60%. These are not statistics. These are lives being structured around a payment that never ends and never gets you closer to owning anything."</blockquote>
+    <h2>The Numbers They Don't Put in Press Releases</h2>
+    <p>Since 2010, average rents in England have increased by 68%. Average wages over the same period have increased by 31%. That gap — <span class="highlight">37 percentage points</span> — represents millions of people quietly, systematically falling behind. It represents the transfer of wealth, month by month, from renters to landlords, and from the present to the past.</p>
+    <p>There are now more private renters in England than social renters. For the first time since the 1960s, renting from a private landlord is the dominant tenure for households under 45. This is not a temporary blip. This is a structural shift that was predicted, warned against, and allowed to happen anyway.</p>
+    <h2>What "Market Solutions" Actually Means</h2>
+    <p>When politicians say the market will solve the housing crisis, they mean: the people who currently benefit from the crisis will continue to benefit from it, and eventually prices will stabilise at whatever level the majority of households can just about afford without quite becoming homeless.</p>
+    <p>The market is not broken. It is working perfectly — for landlords. It is working perfectly — for developers who hold land and release it slowly to keep prices high. It is working perfectly — for the considerable number of MPs who are themselves landlords and who vote, reliably, against any measure that would meaningfully protect tenants or restrict rent increases.</p>
+    <blockquote>"When your representatives are also your landlords, representation is not what you're getting."</blockquote>
+    <h2>What Needs to Happen</h2>
+    <p>The list is not complicated: genuine rent controls linked to local wage growth; the actual, immediate, no-exceptions abolition of Section 21; a massive programme of social housebuilding funded by a windfall tax on land value uplift; criminal liability for landlords who let homes they know to be unfit for habitation.</p>
+    <p>None of this is radical. All of it exists in other countries. The only thing preventing it here is political will, and the only thing preventing political will is the fact that the people making the decisions are the people profiting from the status quo.</p>
+    <p>You are not imagining it. It is as bad as it feels. And it will stay this bad until enough people are angry enough, loudly enough, for long enough.</p>
+  </div>
+  <div class="article-actions" id="actions-featured"><!-- injected --></div>
+  <div class="article-footer">
+    <div class="pseudonym-badge">Cassandra Vane</div>
+    <div class="pseudonym-note">Contributor pseudonym. Identity protected by Missed Bricks editorial policy.<br>All facts and figures verified by the editorial team before publication.</div>
+  </div>
+  <div class="comments-section" id="comments-featured"><!-- injected --></div>
+</div>
+
+<!-- LAND-BANKING -->
+<div class="article-page" id="article-landbank" data-id="landbank">
+  <header class="article-masthead">
+    <button class="back-btn" onclick="showHome()">← All Articles</button>
+    <div style="display:flex;align-items:center;gap:0.8rem;">
+      <span style="font-family:&#39;IBM Plex Mono&#39;,monospace;font-size:0.7rem;letter-spacing:0.15em;color:var(--muted)">Missed Bricks</span>
+      <button class="nav-btn" onclick="showSubmit()">Submit Article</button>
+    </div>
+  </header>
+  <div class="article-header">
+    <div class="article-kicker">Planning &amp; Policy</div>
+    <h1 class="article-title">PERMISSION GRANTED,<br>HOMES <em>WITHHELD.</em></h1>
+    <div class="article-meta-bar">
+      <span>BY MORTAR &amp; PESTLE</span>
+      <span>28 MAY 2026</span>
+      <span>9 MIN READ</span>
+    </div>
+  </div>
+  <div class="article-body">
+    <p>There is a simple fact at the heart of the UK housing crisis that the development industry prefers you not to think about too carefully. Planning permission has been granted for over 1.1 million homes in England. Those homes have not been built. Many of them will not be built for years.</p>
+    <p>This practice — known as land-banking — is the process by which a developer acquires land, secures planning permission, and then delays construction for as long as is financially advantageous. The longer they wait, in a rising market, the more the land is worth. The homes, in this calculation, are almost incidental.</p>
+    <blockquote>"The housing shortage is not a supply failure in the usual sense. It is the managed scarcity of a commodity by the people who profit from its scarcity."</blockquote>
+    <h2>Legal, Lucrative, and Largely Unchallenged</h2>
+    <p>Land-banking is entirely legal. There is no time limit on how long a developer can sit on a planning permission before building must begin. The government has, at various points, threatened to introduce a use-it-or-lose-it policy. Those threats have not materialised into legislation. The development lobby spends millions ensuring they don't.</p>
+    <p>What does materialise is a steady flow of politicians at industry dinners, a steady flow of consultancy roles for former housing ministers, and a steady flow of housing crises that are described as mysterious and intractable when they are, in fact, quite deliberately maintained.</p>
+    <h2>The Numbers</h2>
+    <p>Analysis of planning data shows that the gap between permissions granted and homes completed has widened every year since 2015. In 2024, the ratio stood at approximately <span class="highlight">2.3 permissions granted for every home actually built</span>. The land those unbuilt homes sit on has, over the same period, increased in value by an average of 340%.</p>
+    <p>This is not a building industry struggling to keep up with demand. This is an industry that has every incentive to stay behind demand and every political connection required to ensure that incentive is never removed.</p>
+  </div>
+  <div class="article-actions" id="actions-landbank"><!-- injected --></div>
+  <div class="article-footer">
+    <div class="pseudonym-badge">Mortar &amp; Pestle</div>
+    <div class="pseudonym-note">Contributor pseudonym. Identity protected by Missed Bricks editorial policy.<br>All facts and figures verified by the editorial team before publication.</div>
+  </div>
+  <div class="comments-section" id="comments-landbank"><!-- injected --></div>
+</div>
+
+<!-- SHORT LETS -->
+<div class="article-page" id="article-airbnb" data-id="airbnb">
+  <header class="article-masthead">
+    <button class="back-btn" onclick="showHome()">← All Articles</button>
+    <div style="display:flex;align-items:center;gap:0.8rem;">
+      <span style="font-family:&#39;IBM Plex Mono&#39;,monospace;font-size:0.7rem;letter-spacing:0.15em;color:var(--muted)">Missed Bricks</span>
+      <button class="nav-btn" onclick="showSubmit()">Submit Article</button>
+    </div>
+  </header>
+  <div class="article-header">
+    <div class="article-kicker">Short Lets</div>
+    <h1 class="article-title">YOUR NEIGHBOURHOOD WAS SOLD TO <em>TOURISTS.</em></h1>
+    <div class="article-meta-bar">
+      <span>BY GHOST STREET</span>
+      <span>22 MAY 2026</span>
+      <span>7 MIN READ</span>
+    </div>
+  </div>
+  <div class="article-body">
+    <p>Walk through the right postcode on a Sunday morning and you'll notice something. The street looks normal — terraces, front gardens, wheelie bins — but it doesn't feel normal. There are suitcases on doorsteps. The same faces don't repeat. Nobody nods. Nobody knows your name, because nobody lives there.</p>
+    <p>The short-term lets market has, in certain parts of every major UK city, effectively ended the concept of a neighbourhood. What replaced it is a hotel district that looks like a street.</p>
+    <blockquote>"In Edinburgh's New Town, Hackney's Broadway Market, Bristol's Montpelier — communities that took decades to form have been converted to tourist accommodation within a few years. The economics are straightforward: a short let generates two to three times the monthly income of a long-term tenancy."</blockquote>
+    <h2>The Regulation Gap</h2>
+    <p>England has no meaningful cap on short-term lets. Scotland has introduced a licensing scheme; its implementation has been slow and contested. London has a 90-night annual limit for primary residences, a rule that is trivially easy to circumvent and rarely enforced.</p>
+    <p>The platforms that profit from this arrangement have spent heavily lobbying against regulation. They characterise short-term lets as the hospitality economy, tourism infrastructure, and the sharing economy, depending on which framing is most convenient. What they don't call it is what it actually is: the conversion of residential housing stock into commercial accommodation, at scale, without planning permission, with the costs borne entirely by the people who still need somewhere to live.</p>
+    <h2>What a Registration Scheme Actually Requires</h2>
+    <p>A genuine short-lets registration scheme — one with teeth — would require proof of primary residence, a hard annual night cap with automatic enforcement, and <span class="highlight">civil penalties sufficient to make non-compliance unprofitable</span>. None of the proposals currently on the table meet all three of those conditions. Until they do, the suitcases will keep appearing on doorsteps.</p>
+  </div>
+  <div class="article-actions" id="actions-airbnb"><!-- injected --></div>
+  <div class="article-footer">
+    <div class="pseudonym-badge">Ghost Street</div>
+    <div class="pseudonym-note">Contributor pseudonym. Identity protected by Missed Bricks editorial policy.<br>All facts and figures verified by the editorial team before publication.</div>
+  </div>
+  <div class="comments-section" id="comments-airbnb"><!-- injected --></div>
+</div>
+
+<!-- SECTION 21 -->
+<div class="article-page" id="article-s21" data-id="s21">
+  <header class="article-masthead">
+    <button class="back-btn" onclick="showHome()">← All Articles</button>
+    <div style="display:flex;align-items:center;gap:0.8rem;">
+      <span style="font-family:&#39;IBM Plex Mono&#39;,monospace;font-size:0.7rem;letter-spacing:0.15em;color:var(--muted)">Missed Bricks</span>
+      <button class="nav-btn" onclick="showSubmit()">Submit Article</button>
+    </div>
+  </header>
+  <div class="article-header">
+    <div class="article-kicker">Renters' Rights</div>
+    <h1 class="article-title">SECTION 21: A PROMISE MADE,<br>A PROMISE <em>BROKEN.</em></h1>
+    <div class="article-meta-bar">
+      <span>BY CASSANDRA VANE</span>
+      <span>15 MAY 2026</span>
+      <span>10 MIN READ</span>
+    </div>
+  </div>
+  <div class="article-body">
+    <p>In 2019, the government announced it would abolish Section 21 — the clause that allows landlords to evict tenants without giving a reason. It was described as a landmark reform, a fundamental shift in the balance of power between landlords and renters.</p>
+    <p>It has not happened. Every year since, it has been described as imminent. Every year since, it has been delayed, watered down, or quietly deprioritised. The reasons given change. The outcome doesn't.</p>
+    <blockquote>"No-fault evictions have increased every year since the promise to abolish them was made. The promise, it turns out, was not a commitment. It was a press release."</blockquote>
+    <h2>What the Data Shows</h2>
+    <p>Ministry of Justice figures show that Section 21 claims filed in county courts rose by 19% between 2022 and 2025. Shelter estimates that approximately 230,000 households faced homelessness last year as a result of private rented sector evictions, a significant proportion of which were no-fault. These are not the numbers of a government successfully reforming the system. These are the numbers of a government managing decline while announcing progress.</p>
+    <p>The Renters Reform Bill, the Renters Rights Bill, and whatever follows will contain the same commitments, meet the same resistance, and produce the same outcome unless the enforcement mechanisms are genuinely independent, adequately funded, and politically insulated from the landlord lobby. None of the bills drafted so far have met that standard.</p>
+  </div>
+  <div class="article-actions" id="actions-s21"><!-- injected --></div>
+  <div class="article-footer">
+    <div class="pseudonym-badge">Cassandra Vane</div>
+    <div class="pseudonym-note">Contributor pseudonym. Identity protected by Missed Bricks editorial policy.<br>All facts and figures verified by the editorial team before publication.</div>
+  </div>
+  <div class="comments-section" id="comments-s21"><!-- injected --></div>
+</div>
+
+<!-- COUNCIL HOUSING -->
+<div class="article-page" id="article-council" data-id="council">
+  <header class="article-masthead">
+    <button class="back-btn" onclick="showHome()">← All Articles</button>
+    <div style="display:flex;align-items:center;gap:0.8rem;">
+      <span style="font-family:&#39;IBM Plex Mono&#39;,monospace;font-size:0.7rem;letter-spacing:0.15em;color:var(--muted)">Missed Bricks</span>
+      <button class="nav-btn" onclick="showSubmit()">Submit Article</button>
+    </div>
+  </header>
+  <div class="article-header">
+    <div class="article-kicker">Social Housing</div>
+    <h1 class="article-title">THE WAITING LIST IS NOT A QUEUE.<br>IT'S A <em>HOLDING CELL.</em></h1>
+    <div class="article-meta-bar">
+      <span>BY VERA COMMON</span>
+      <span>10 MAY 2026</span>
+      <span>8 MIN READ</span>
+    </div>
+  </div>
+  <div class="article-body">
+    <p>There are 1.2 million households on council and social housing waiting lists in England. The average wait for a two-bedroom property in a high-demand area is between seven and twelve years. Last year, local authorities completed 3,400 new social homes — the lowest figure since the Second World War.</p>
+    <p>The arithmetic requires no commentary.</p>
+    <blockquote>"To be on the waiting list is to be told that your need has been acknowledged, logged, and filed. It is not to be told that your need will be met. For many people, it will not be met in their lifetime."</blockquote>
+    <h2>The Right to Buy Legacy</h2>
+    <p>Since 1980, approximately 2.5 million council homes have been sold under Right to Buy. Receipts from those sales were required to be reinvested in replacement stock. They weren't, systematically. The homes sold at discount have, in many cases, been re-let privately — sometimes back to the councils that sold them, at full market rate, as temporary accommodation for homeless families.</p>
+    <p>This is the full circle of UK housing policy: public asset converted to private profit, shortage manufactured by the conversion, public money then spent renting back a fraction of what was given away. <span class="highlight">The cost to the public purse is extraordinary. The benefit to the public is invisible.</span></p>
+  </div>
+  <div class="article-actions" id="actions-council"><!-- injected --></div>
+  <div class="article-footer">
+    <div class="pseudonym-badge">Vera Common</div>
+    <div class="pseudonym-note">Contributor pseudonym. Identity protected by Missed Bricks editorial policy.<br>All facts and figures verified by the editorial team before publication.</div>
+  </div>
+  <div class="comments-section" id="comments-council"><!-- injected --></div>
+</div>
+
+<!-- FIRST-TIME BUYER -->
+<div class="article-page" id="article-firsttime" data-id="firsttime">
+  <header class="article-masthead">
+    <button class="back-btn" onclick="showHome()">← All Articles</button>
+    <div style="display:flex;align-items:center;gap:0.8rem;">
+      <span style="font-family:&#39;IBM Plex Mono&#39;,monospace;font-size:0.7rem;letter-spacing:0.15em;color:var(--muted)">Missed Bricks</span>
+      <button class="nav-btn" onclick="showSubmit()">Submit Article</button>
+    </div>
+  </header>
+  <div class="article-header">
+    <div class="article-kicker">Affordability</div>
+    <h1 class="article-title">FIRST-TIME BUYER SCHEMES ARE A SUBSIDY<br>FOR <em>DEVELOPERS.</em></h1>
+    <div class="article-meta-bar">
+      <span>BY REED SALTER</span>
+      <span>5 MAY 2026</span>
+      <span>9 MIN READ</span>
+    </div>
+  </div>
+  <div class="article-body">
+    <p>Help to Buy cost the public £29 billion. A National Audit Office review found it inflated house prices by approximately 10%, benefiting primarily existing owners and development companies. The scheme ended in 2023. The argument that its successor will work differently has not been made convincingly, because it cannot be made convincingly.</p>
+    <p>Any scheme that injects demand into a supply-constrained market without addressing supply will raise prices. This is not a complex or disputed economic claim. It is the central mechanism by which these schemes operate.</p>
+    <blockquote>"Shared ownership is particularly worth scrutinising. You pay 100% of the service charges and maintenance costs on a property you may own 25% of. When something goes wrong — and in new-build properties, things go wrong — you pay to fix it in full."</blockquote>
+    <h2>What Would Actually Help</h2>
+    <p>Substantive intervention on the supply side — publicly funded housebuilding at scale, land value capture, reform of planning to favour social rent over market sale — would reduce prices and genuinely improve access. These approaches are resisted because they would reduce the asset value of properties already owned, which is to say they would help buyers at the expense of owners, and owners vote in higher numbers and have better-funded political representation.</p>
+  </div>
+  <div class="article-actions" id="actions-firsttime"><!-- injected --></div>
+  <div class="article-footer">
+    <div class="pseudonym-badge">Reed Salter</div>
+    <div class="pseudonym-note">Contributor pseudonym. Identity protected by Missed Bricks editorial policy.<br>All facts and figures verified by the editorial team before publication.</div>
+  </div>
+  <div class="comments-section" id="comments-firsttime"><!-- injected --></div>
+</div>
+
+<!-- MOULD -->
+<div class="article-page" id="article-mould" data-id="mould">
+  <header class="article-masthead">
+    <button class="back-btn" onclick="showHome()">← All Articles</button>
+    <div style="display:flex;align-items:center;gap:0.8rem;">
+      <span style="font-family:&#39;IBM Plex Mono&#39;,monospace;font-size:0.7rem;letter-spacing:0.15em;color:var(--muted)">Missed Bricks</span>
+      <button class="nav-btn" onclick="showSubmit()">Submit Article</button>
+    </div>
+  </header>
+  <div class="article-header">
+    <div class="article-kicker">Standards</div>
+    <h1 class="article-title">MOULD, DAMP, DISREPAIR: THE HIDDEN TAX<br>ON <em>RENTING POOR.</em></h1>
+    <div class="article-meta-bar">
+      <span>BY MORTAR &amp; PESTLE</span>
+      <span>1 MAY 2026</span>
+      <span>8 MIN READ</span>
+    </div>
+  </div>
+  <div class="article-body">
+    <p>The Homes (Fitness for Human Habitation) Act 2018 gives tenants the right to take landlords to court over serious disrepair. It was passed following years of campaigning after well-documented cases of tenants — disproportionately in the private sector — living in properties with black mould, structural damp, broken heating and unfit sanitation.</p>
+    <p>Use of the Act has been minimal. Awareness among tenants is low. Legal aid for housing cases is extremely limited. Landlords know this.</p>
+    <blockquote>"There is a significant difference between having a legal right and being able to exercise it. For tenants on low incomes, in insecure tenancies, afraid of retaliatory eviction, the right exists in theory and nowhere else."</blockquote>
+    <h2>Enforcement in Practice</h2>
+    <p>Local authority housing enforcement teams — responsible for inspecting and acting on complaints — have seen budget cuts of approximately <span class="highlight">50% in real terms since 2010</span>. The number of improvement notices and emergency prohibition orders issued has fallen every year. The number of substandard properties has not fallen every year. It has risen.</p>
+    <p>The health consequences are measurable: increased respiratory illness, particularly in children; higher rates of mental health problems associated with living in unfit housing; and elevated cold-related mortality among the elderly in inadequately heated properties. These costs do not appear in the landlord's accounts. They appear in the NHS's.</p>
+  </div>
+  <div class="article-actions" id="actions-mould"><!-- injected --></div>
+  <div class="article-footer">
+    <div class="pseudonym-badge">Mortar &amp; Pestle</div>
+    <div class="pseudonym-note">Contributor pseudonym. Identity protected by Missed Bricks editorial policy.<br>All facts and figures verified by the editorial team before publication.</div>
+  </div>
+  <div class="comments-section" id="comments-mould"><!-- injected --></div>
+</div>
+
+
+<!-- ════════════════════════ SUBMIT PAGE ════════════════════════ -->
+<div class="submit-page" id="submitPage">
+  <header class="article-masthead">
+    <button class="back-btn" onclick="showHome()">← Back</button>
+    <span style="font-family:&#39;IBM Plex Mono&#39;,monospace;font-size:0.7rem;letter-spacing:0.15em;color:var(--muted)">Missed Bricks</span>
+  </header>
+
+  <div id="submitForm">
+    <div class="submit-header">
+      <div class="article-kicker">Write for Us</div>
+      <h1 class="submit-title">HAVE SOMETHING<br>TO <em>SAY?</em></h1>
+      <p class="submit-intro">
+        Missed Bricks publishes original writing on housing — from personal accounts to policy analysis to investigative pieces. All contributors write under a pseudonym of their choosing. We do not log IP addresses or store identifying information. Your identity is your own.
+      </p>
+    </div>
+
+    <div class="submit-body">
+      <form name="article-submission" method="POST" netlify="" netlify-honeypot="bot-field" id="netlifySubmitForm">
+        <input type="hidden" name="form-name" value="article-submission">
+        <p style="display:none;">
+          <label>Don't fill this out: <input name="bot-field"></label>
+        </p>
+        <div class="submit-field">
+          <label class="submit-label" for="sub-pseudonym">Your Pseudonym <span>*</span></label>
+          <input type="text" id="sub-pseudonym" name="pseudonym" required="" placeholder="e.g. The Displaced, Rent Boy, Concrete Jane…">
+          <div class="submit-hint">This is the name that will appear on your piece. Choose anything — we'll never publish your real name.</div>
+        </div>
+        <div class="submit-field">
+          <label class="submit-label" for="sub-category">Category <span>*</span></label>
+          <select id="sub-category" name="category" required="">
+            <option value="" disabled="" selected="">Select a category…</option>
+            <option>Renters' Rights</option>
+            <option>Planning &amp; Policy</option>
+            <option>Short Lets</option>
+            <option>Social Housing</option>
+            <option>Affordability</option>
+            <option>Standards</option>
+            <option>Personal Account</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="submit-field">
+          <label class="submit-label" for="sub-headline">Headline <span>*</span></label>
+          <input type="text" id="sub-headline" name="headline" required="" placeholder="A short, punchy title for your piece">
+        </div>
+        <div class="submit-field">
+          <label class="submit-label" for="sub-body">Your Article <span>*</span></label>
+          <textarea id="sub-body" name="article" required="" placeholder="Write your article here. Minimum 300 words. We edit for length and clarity, never for opinion."></textarea>
+          <div class="submit-hint">Plain text only. No HTML needed. Subheadings, quotes, and emphasis can be marked with asterisks and you can note any formatting in brackets — we'll handle the rest.</div>
+        </div>
+        <div class="submit-field">
+          <label class="submit-label" for="sub-contact">Contact (optional)</label>
+          <input type="text" id="sub-contact" name="contact" placeholder="An anonymous email if you&#39;d like us to follow up">
+          <div class="submit-hint">We recommend a throwaway address. We will not store it after responding.</div>
+        </div>
+        <div class="submit-field">
+          <div class="submit-checkbox-row">
+            <input type="checkbox" id="sub-confirm" name="confirmed" required="">
+            <label class="submit-checkbox-label" for="sub-confirm">I confirm this is my original work, that the facts stated are accurate to the best of my knowledge, and that I am submitting anonymously of my own choice.</label>
+          </div>
+        </div>
+        <button type="submit" class="submit-btn">Submit for Review →</button>
+        <div class="submit-hint" style="margin-top:1rem;">Submissions are reviewed by the editorial team within 5–7 days. Not everything can be published, but everything is read.</div>
+      </form>
+    </div>
+  </div>
+
+  <div class="submit-success" id="submitSuccess">
+    <div class="submit-header" style="border-bottom:none;padding-bottom:0;">
+      <h2 class="submit-success-head">RECEIVED.<br>THANK <em>YOU.</em></h2>
+      <p class="submit-success-body">
+        Your piece has been logged for editorial review.<br>
+        We'll be in touch if we have questions or if it's accepted for publication.<br><br>
+        In the meantime — keep watching. Keep writing. Keep being angry.
+      </p>
+      <button class="submit-btn" onclick="showHome()">Back to Missed Bricks →</button>
+    </div>
+  </div>
+</div><!-- /submit-page -->
+
+
+<script>
+// ═══════════════════════════════════════
+//  DATA
+// ═══════════════════════════════════════
+const ARTICLES = [
+  { id: 'featured',  title: "The Rent Is Too Damn High",                                        category: "Renters' Rights",  author: "Cassandra Vane",  date: "2 Jun 2026" },
+  { id: 'landbank',  title: "Permission Granted, Homes Withheld: The Land-banking Scandal",     category: "Planning & Policy", author: "Mortar & Pestle", date: "28 May 2026" },
+  { id: 'airbnb',    title: "Your Neighbourhood Was Sold to Tourists While You Weren't Looking", category: "Short Lets",        author: "Ghost Street",    date: "22 May 2026" },
+  { id: 's21',       title: "Section 21: A Promise Made, a Promise Broken, a Promise Made Again",category: "Renters' Rights",  author: "Cassandra Vane",  date: "15 May 2026" },
+  { id: 'council',   title: "The Waiting List Is Not a Queue. It's a Holding Cell.",             category: "Social Housing",    author: "Vera Common",     date: "10 May 2026" },
+  { id: 'firsttime', title: "First-time Buyer Schemes Are a Subsidy for Developers, Not for You",category: "Affordability",    author: "Reed Salter",     date: "5 May 2026" },
+  { id: 'mould',     title: "Mould, Damp, Disrepair: The Hidden Tax on Renting Poor",           category: "Standards",         author: "Mortar & Pestle", date: "1 May 2026" },
+];
+
+// ═══════════════════════════════════════
+//  STORAGE HELPERS
+// ═══════════════════════════════════════
+function getLikes(id)     { return JSON.parse(localStorage.getItem('likes_' + id) || '0'); }
+function hasLiked(id)     { return localStorage.getItem('liked_' + id) === '1'; }
+function setLiked(id, n)  { localStorage.setItem('liked_' + id, '1'); localStorage.setItem('likes_' + id, n); }
+function getComments(id)  { return JSON.parse(localStorage.getItem('comments_' + id) || '[]'); }
+function saveComments(id, arr) { localStorage.setItem('comments_' + id, JSON.stringify(arr)); }
+
+// ═══════════════════════════════════════
+//  NAVIGATION
+// ═══════════════════════════════════════
+function openArticle(id) {
+  document.getElementById('homePage').classList.add('hidden');
+  document.getElementById('submitPage').classList.remove('active');
+  document.querySelectorAll('.article-page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('article-' + id);
+  if (target) {
+    target.classList.add('active');
+    renderActions(id);
+    renderComments(id);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+}
+
+function showHome() {
+  document.getElementById('homePage').classList.remove('hidden');
+  document.getElementById('submitPage').classList.remove('active');
+  document.querySelectorAll('.article-page').forEach(p => p.classList.remove('active'));
+  clearSearch();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function showSubmit() {
+  document.getElementById('homePage').classList.add('hidden');
+  document.querySelectorAll('.article-page').forEach(p => p.classList.remove('active'));
+  document.getElementById('submitSuccess').classList.remove('show');
+  document.getElementById('submitForm').style.display = '';
+  document.getElementById('submitPage').classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+// ═══════════════════════════════════════
+//  LIKES
+// ═══════════════════════════════════════
+function renderActions(id) {
+  const el = document.getElementById('actions-' + id);
+  if (!el) return;
+  const liked = hasLiked(id);
+  const count = getLikes(id);
+  el.innerHTML = `
+    <button class="action-btn ${liked ? 'liked' : ''}" id="like-btn-${id}" onclick="toggleLike('${id}')">
+      <span>${liked ? '♥' : '♡'}</span>
+      <span class="like-count" id="like-count-${id}">${count}</span>
+      <span>${liked ? 'Liked' : 'Like'}</span>
+    </button>
+    <div class="share-popup" id="share-popup-${id}">
+      <button class="action-btn" onclick="toggleShare('${id}')">↗ Share</button>
+      <div class="share-menu" id="share-menu-${id}">
+        <div class="share-menu-item" onclick="copyLink('${id}')">Copy link</div>
+        <div class="share-menu-item" onclick="shareTwitter('${id}')">Share on X / Twitter</div>
+        <div class="share-menu-item" onclick="shareMastodon('${id}')">Share on Mastodon</div>
+        <div class="share-menu-item" onclick="shareWhatsApp('${id}')">Share via WhatsApp</div>
+        <div class="share-menu-item" onclick="shareEmail('${id}')">Share via email</div>
+      </div>
+    </div>
+    <span class="share-copied" id="copied-${id}">Link copied!</span>
+  `;
+}
+
+function toggleLike(id) {
+  if (hasLiked(id)) return;
+  const newCount = getLikes(id) + 1;
+  setLiked(id, newCount);
+  const btn = document.getElementById('like-btn-' + id);
+  const countEl = document.getElementById('like-count-' + id);
+  btn.classList.add('liked');
+  btn.innerHTML = `<span>♥</span><span class="like-count">${newCount}</span><span>Liked</span>`;
+}
+
+// ═══════════════════════════════════════
+//  SHARE
+// ═══════════════════════════════════════
+function toggleShare(id) {
+  const menu = document.getElementById('share-menu-' + id);
+  menu.classList.toggle('open');
+  // close on outside click
+  setTimeout(() => {
+    document.addEventListener('click', function handler(e) {
+      if (!document.getElementById('share-popup-' + id).contains(e.target)) {
+        menu.classList.remove('open');
+        document.removeEventListener('click', handler);
+      }
+    });
+  }, 10);
+}
+
+function articleUrl(id) {
+  return 'https://www.missedbricks.com/?article=' + id;
+}
+
+function getArticleTitle(id) {
+  const a = ARTICLES.find(x => x.id === id);
+  return a ? a.title : 'Missed Bricks';
+}
+
+function copyLink(id) {
+  navigator.clipboard.writeText(articleUrl(id)).then(() => {
+    const el = document.getElementById('copied-' + id);
+    el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 2500);
+  });
+  document.getElementById('share-menu-' + id).classList.remove('open');
+}
+
+function shareTwitter(id) {
+  const text = encodeURIComponent('"' + getArticleTitle(id) + '" via @MissedBricks');
+  const url = encodeURIComponent(articleUrl(id));
+  window.open('https://twitter.com/intent/tweet?text=' + text + '&url=' + url, '_blank');
+  document.getElementById('share-menu-' + id).classList.remove('open');
+}
+
+function shareMastodon(id) {
+  const text = encodeURIComponent(getArticleTitle(id) + ' ' + articleUrl(id));
+  window.open('https://mastodon.social/share?text=' + text, '_blank');
+  document.getElementById('share-menu-' + id).classList.remove('open');
+}
+
+function shareWhatsApp(id) {
+  const text = encodeURIComponent(getArticleTitle(id) + ' — ' + articleUrl(id));
+  window.open('https://wa.me/?text=' + text, '_blank');
+  document.getElementById('share-menu-' + id).classList.remove('open');
+}
+
+function shareEmail(id) {
+  const subject = encodeURIComponent('From Missed Bricks: ' + getArticleTitle(id));
+  const body = encodeURIComponent('Thought you might find this piece interesting:\n\n' + articleUrl(id));
+  window.location.href = 'mailto:?subject=' + subject + '&body=' + body;
+  document.getElementById('share-menu-' + id).classList.remove('open');
+}
+
+// ═══════════════════════════════════════
+//  COMMENTS
+// ═══════════════════════════════════════
+function renderComments(id) {
+  const el = document.getElementById('comments-' + id);
+  if (!el) return;
+  const comments = getComments(id);
+  el.innerHTML = `
+    <div class="section-label">Discussion</div>
+    <div class="comment-form">
+      <textarea id="ctext-${id}" placeholder="What do you think? All comments are anonymous."></textarea>
+      <div class="comment-form-row">
+        <input type="text" id="cname-${id}" placeholder="Display name (or leave blank for 'Anonymous')" maxlength="40" />
+        <button class="comment-submit" onclick="addComment('${id}')">Post Comment</button>
+      </div>
+      <div class="comment-note">Comments are moderated. No personal attacks, no doxxing, no landlord PR.</div>
+    </div>
+    <ul class="comments-list" id="clist-${id}">
+      ${comments.length === 0
+        ? '<li class="no-comments">No comments yet. Be the first.</li>'
+        : comments.map(c => commentHTML(c)).join('')}
+    </ul>
+  `;
+}
+
+function commentHTML(c) {
+  return `<li class="comment-item">
+    <div class="comment-header">
+      <span class="comment-author">${escHtml(c.author)}</span>
+      <span class="comment-date">${c.date}</span>
+    </div>
+    <div class="comment-text">${escHtml(c.text)}</div>
+  </li>`;
+}
+
+function addComment(id) {
+  const textEl = document.getElementById('ctext-' + id);
+  const nameEl = document.getElementById('cname-' + id);
+  const text = textEl.value.trim();
+  if (!text) { textEl.focus(); return; }
+  const author = nameEl.value.trim() || 'Anonymous';
+  const comments = getComments(id);
+  const now = new Date();
+  const date = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  comments.push({ author, text, date });
+  saveComments(id, comments);
+  textEl.value = '';
+  nameEl.value = '';
+  const list = document.getElementById('clist-' + id);
+  list.innerHTML = comments.map(c => commentHTML(c)).join('');
+}
+
+function escHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ═══════════════════════════════════════
+//  SEARCH
+// ═══════════════════════════════════════
+function handleSearch(val) {
+  const clear = document.getElementById('searchClear');
+  const overlay = document.getElementById('searchOverlay');
+  const q = val.trim().toLowerCase();
+  clear.classList.toggle('visible', val.length > 0);
+  if (!q) { overlay.classList.remove('active'); return; }
+  overlay.classList.add('active');
+  const results = ARTICLES.filter(a =>
+    a.title.toLowerCase().includes(q) ||
+    a.category.toLowerCase().includes(q) ||
+    a.author.toLowerCase().includes(q)
+  );
+  const label = document.getElementById('searchLabel');
+  const list  = document.getElementById('searchResults');
+  label.textContent = results.length
+    ? `${results.length} result${results.length > 1 ? 's' : ''} for "${val.trim()}"`
+    : `No results for "${val.trim()}"`;
+  list.innerHTML = results.length
+    ? results.map(a => `
+        <li class="search-result-item" onclick="clearSearch(); openArticle('${a.id}')">
+          <span class="sr-cat">${a.category}</span>
+          <span class="sr-title">${a.title}</span>
+          <span class="sr-meta">${a.author}</span>
+        </li>`).join('')
+    : '<li><div class="search-empty">Try a different keyword — renters, planning, social housing, landlords…</div></li>';
+}
+
+function clearSearch() {
+  const input = document.getElementById('searchInput');
+  input.value = '';
+  document.getElementById('searchClear').classList.remove('visible');
+  document.getElementById('searchOverlay').classList.remove('active');
+}
+
+// ═══════════════════════════════════════
+//  SUBMIT — Netlify Forms
+// ═══════════════════════════════════════
+document.getElementById('netlifySubmitForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const body = document.getElementById('sub-body').value.trim();
+  if (body.split(/\s+/).length < 50) {
+    alert('Your piece looks a little short — please write at least a few hundred words.');
+    return;
+  }
+  const formData = new FormData(this);
+  fetch('/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams(formData).toString()
+  })
+  .then(() => {
+    document.getElementById('submitForm').style.display = 'none';
+    document.getElementById('submitSuccess').classList.add('show');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  })
+  .catch(() => {
+    alert('Something went wrong. Please try again or email us directly.');
+  });
+});
+
+// ═══════════════════════════════════════
+//  DEEP LINK — handle ?article= on load
+// ═══════════════════════════════════════
+(function() {
+  const params = new URLSearchParams(window.location.search);
+  const art = params.get('article');
+  if (art && ARTICLES.find(a => a.id === art)) {
+    openArticle(art);
+  }
+})();
+</script>
+
+
+</body></html>
